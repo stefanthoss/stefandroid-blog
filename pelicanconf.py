@@ -64,18 +64,14 @@ MENUITEMS = (("About", "/about.html"),)
 
 DEFAULT_LANG = "en"
 
-# Kramdown parity: fenced code, heading ids, smart quotes.
+# Pelican's defaults plus heading ids, so #fragment links to post sections keep working
 MARKDOWN = {
     "extension_configs": {
         "markdown.extensions.extra": {},
         "markdown.extensions.codehilite": {"css_class": "highlight"},
+        "markdown.extensions.meta": {},
+        "markdown.extensions.smarty": {"smart_dashes": False, "smart_ellipses": False},
         "markdown.extensions.toc": {},
-        "markdown.extensions.smarty": {
-            "smart_quotes": True,
-            "smart_dashes": False,
-            "smart_ellipses": False,
-        },
-        "markdown.extensions.sane_lists": {},
     },
     "output_format": "html5",
 }

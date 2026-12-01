@@ -87,11 +87,14 @@ on pull requests, and its configuration files sit at the repository root
 | Workflow security  | checkov                       | -                    |
 | Dependencies       | trivy (CVEs in `uv.lock`)     | `.trivyignore`       |
 
- Locally:
+Locally, per tool:
 
 ```bash
 uv run ruff check .
 uv run ruff format .
+uvx yamllint .github .yamllint.yml
+npx --yes markdownlint-cli@0.49.1 "README.md" "content/**/*.md"
+git ls-files -z | grep -zv -E '^(templates|themes)/' | xargs -0 uvx --from codespell==2.4.3 codespell
 ```
 
 ## Deploy

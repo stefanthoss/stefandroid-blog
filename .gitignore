@@ -7,9 +7,4 @@ __pycache__/
 /output
 /linkcheck
 
-# Jekyll leftovers
-/_site
-/.jekyll-cache
-/.jekyll-metadata
-
 .DS_Store

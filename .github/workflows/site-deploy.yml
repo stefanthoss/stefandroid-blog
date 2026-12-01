@@ -1,3 +1,4 @@
+---
 # Build the Pelican site and deploy it to GitHub Pages.
 
 name: Deploy site to Pages

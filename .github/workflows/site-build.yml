@@ -1,3 +1,4 @@
+---
 # Build and verify the Pelican site on every pull request.
 
 name: Build site
