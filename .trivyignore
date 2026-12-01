@@ -1,0 +1,2 @@
+# Unreachable fix: Pelican 4.12 caps pygments at <2.20.0. Build-time DoS in a lexer.
+CVE-2026-4539

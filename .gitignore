@@ -1,5 +1,15 @@
-_site
-.sass-cache
-.jekyll-cache
-.jekyll-metadata
-vendor
+.venv/
+__pycache__/
+*.py[cod]
+.ruff_cache/
+
+# Pelican build and link-check output
+/output
+/linkcheck
+
+# Jekyll leftovers
+/_site
+/.jekyll-cache
+/.jekyll-metadata
+
+.DS_Store
