@@ -14,7 +14,7 @@ GPUs that I'm currently experimenting with.
 I'm comparing the following Nvidia GPUs:
 
 | Model | Generation | CUDA Cores | Memory | Memory Bandwidth | TDP | PCIe Interface |
-|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- |
 | Tesla T4 | Turing | 2560 | 16 GB | 320 GB/s | 75 W | 3.0x16 |
 | Quadro RTX 8000 | Turing | 4608 | 48 GB | 672 GB/s | 250 W | 3.0x16 |
 | A2 | Ampere | 1280 | 16 GB | 200 GB/s | 60 W | 4.0x8 |
@@ -29,8 +29,9 @@ their desktop counterparts. I'm not using any AMD or Intel cards because those d
 ## Test Setup
 
 I'm using my [Ampere homelab server](/2025/04/15/homelab-ampere-arm-server.html) with Debian 12 as a test bench.
-The arm64 driver installation is documented [here](/2025/04/16/install-nvidia-drivers-arm64.html) (currently running
-driver version 535.216.01 with CUDA version 12.2).
+The arm64 driver installation is documented in [Install ARM64 Nvidia drivers with
+Ansible](/2025/04/16/install-nvidia-drivers-arm64.html) (currently running driver version
+535.216.01 with CUDA version 12.2).
 
 For the 100% GPU load tests I'm using [wilicc/gpu-burn](https://github.com/wilicc/gpu-burn) with the command
 
@@ -58,7 +59,7 @@ Here is the GPU's power consumption as measured with a Kill-A-Watt at the wall o
 consume significantly more power when the OS hasn't loaded the driver).
 
 | GPU             | Idle | gpu-burn | Benchmark |
-|-----------------|------|----------|-----------|
+| --------------- | ---- | -------- | --------- |
 | Tesla T4        |  9 W |  74 W    |  70 W     |
 | Quadro RTX 8000 | 10 W | 268 W    | 220 W     |
 | A2              |  7 W |  64 W    |  59 W     |
@@ -78,7 +79,7 @@ just a bit lower than that.
 Here is the average token/s performance per GPU and for a CPU-only setup:
 
 | Benchmark | Token/s |
-|---|---|
+| --- | --- |
 | CPU | 5.2 |
 | Tesla T4 | 21.9 |
 | Quadro RTX 8000 | 52.5 |
@@ -104,7 +105,7 @@ I also measured the load time, i.e. the time it takes for the model to be loaded
 thinking:
 
 | Benchmark | Load time [s] |
-|---|---|
+| --- | --- |
 | CPU | 2.5 |
 | Tesla T4 | 3.9 |
 | Quadro RTX 8000 | 3.5 |

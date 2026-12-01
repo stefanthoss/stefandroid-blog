@@ -27,7 +27,7 @@ uv sync            # once
 uv lock --upgrade  # newest versions allowed by pyproject.toml
 ```
 
-## Preview locally
+## Preview Locally
 
 ```bash
 uv sync
@@ -48,7 +48,7 @@ uv run pelican content -o output -s publishconf.py
 uv run python -m http.server -d output 8001
 ```
 
-## Check the build
+## Check the Build
 
 ```bash
 uv run pelican content -o output -s publishconf.py

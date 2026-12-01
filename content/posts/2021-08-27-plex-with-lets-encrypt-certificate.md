@@ -95,7 +95,7 @@ sudo certbot certonly \
   -d plex.example.com
 ```
 
-Every time the certificate is close to experiation, Certbot should renew the certificate and regenerate the
+Every time the certificate is close to expiration, Certbot should renew the certificate and regenerate the
 `/var/lib/plexmediaserver/plex_certificate.p12` file using the renewal hook. To achieve this, install a cronjob using
 this command (see [Certbot automated renewals](https://certbot.eff.org/docs/using.html#setting-up-automated-renewal)
 for details):
@@ -119,7 +119,7 @@ Go to the "Network" tab of the Plex settings. Set the following configuration (r
 
 ![Plex Network PKCS #12 Certificate](/assets/images/plex-network-p12-certificate.png)
 
-## DNS Resolution and Port Fowarding
+## DNS Resolution and Port Forwarding
 
 The last step is to set up DNS resolution and port forwarding. I'm not going into great detail here because it depends
 on both your DNS provider and your firewall.

@@ -46,7 +46,7 @@ for more info.
 2. Leave the `logger`, `api`, `ota`, `wifi`, and `captive_portal` section as-is.
 3. (Optional) Add a comment to the `esphome` section to describe the device
 (e.g. `comment: CloudFree Smart Plug 2, based on Aoycocr-X10S Plug`)
-4. Apend the following config:
+4. Append the following config:
 
     ```yaml
     # Enable time component for use by daily power sensor
@@ -92,7 +92,7 @@ for more info.
         cf1_pin: GPIO14
         current_resistor: 0.001 #The value of the shunt resistor for current measurement. Defaults to the Sonoff POW’s value 0.001 ohm. Verified on https://fccid.io/2AKBP-X10S/Internal-Photos/X10S-Int-photo-4308983 that we use "R001" = 0.001 ohm
         voltage_divider: 2401 #The value of the voltage divider on the board as (R_upstream + R_downstream) / R_downstream. Defaults to the Sonoff POW’s value 2351. From the pic we use 2x "125" = 2x 1.2Mohm for R_upstream and "102" = 1kohm for R_downstream, so (1,200,000+1,200,000+1,000)/1,000 = 2401
-        # but those don't fix the measurement values, probably because we actually have a BL0937 chip instead of a HLW8012, (and part variance aswell) so we have to manually calibrate with a known load or a load and a Kill-A-Watt type meter. My values used below will only be +/-10% of yours I think.
+        # but those don't fix the measurement values, probably because we actually have a BL0937 chip instead of a HLW8012, (and part variance as well) so we have to manually calibrate with a known load or a load and a Kill-A-Watt type meter. My values used below will only be +/-10% of yours I think.
         # The comments about the voltage divider were taken from the AWP04L template. I was unable to verify the voltage divider in the Aoycocr X10S plug.
         power:
           name: Power
@@ -147,8 +147,8 @@ for more info.
         restore_mode: ALWAYS_ON
         #RESTORE_DEFAULT_OFF (Default) - Attempt to restore state and default to OFF if not possible to restore. Uses flash write cycles.
         #RESTORE_DEFAULT_ON - Attempt to restore state and default to ON. Uses flash write cycles.
-        #ALWAYS_OFF - Always initialize the pin as OFF on bootup. Does not use flash write cycles.
-        #ALWAYS_ON - Always initialize the pin as ON on bootup. Does not use flash write cycles.
+        #ALWAYS_OFF - Always initialize the pin as OFF on boot up. Does not use flash write cycles.
+        #ALWAYS_ON - Always initialize the pin as ON on boot up. Does not use flash write cycles.
         on_turn_on:
           - light.turn_on:
               id: blue_led
@@ -280,7 +280,7 @@ sensor:
     cf1_pin: GPIO14
     current_resistor: 0.001 #The value of the shunt resistor for current measurement. Defaults to the Sonoff POW’s value 0.001 ohm. Verified on https://fccid.io/2AKBP-X10S/Internal-Photos/X10S-Int-photo-4308983 that we use "R001" = 0.001 ohm
     voltage_divider: 2401 #The value of the voltage divider on the board as (R_upstream + R_downstream) / R_downstream. Defaults to the Sonoff POW’s value 2351. From the pic we use 2x "125" = 2x 1.2Mohm for R_upstream and "102" = 1kohm for R_downstream, so (1,200,000+1,200,000+1,000)/1,000 = 2401
-    # but those don't fix the measurement values, probably because we actually have a BL0937 chip instead of a HLW8012, (and part variance aswell) so we have to manually calibrate with a known load or a load and a Kill-A-Watt type meter. My values used below will only be +/-10% of yours I think.
+    # but those don't fix the measurement values, probably because we actually have a BL0937 chip instead of a HLW8012, (and part variance as well) so we have to manually calibrate with a known load or a load and a Kill-A-Watt type meter. My values used below will only be +/-10% of yours I think.
     # The comments about the voltage divider were taken from the AWP04L template. I was unable to verify the voltage divider in the Aoycocr X10S plug.
     power:
       name: Power

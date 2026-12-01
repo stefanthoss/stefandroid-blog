@@ -98,5 +98,5 @@ the `/dev/sdx` partition directly:
 /dev/mapper/vge01-lv00 on / type ext4 (rw,noatime,errors=remount-ro)
 ```
 
-I hope that Pop!_OS will add the capability to enable disk encryption with custom partioning to their installation
+I hope that Pop!_OS will add the capability to enable disk encryption with custom partitioning to their installation
 wizard in the future.

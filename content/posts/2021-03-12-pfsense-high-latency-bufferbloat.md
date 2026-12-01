@@ -8,7 +8,7 @@ If you max out the upload bandwidth that your Internet connection provides, you 
 your pfSense router. You will see high latency/ping (RTT) and high packet loss. The clients accessing the Internet will
 experience slow-loading web pages, distorted video/voice calls, and unresponsive behavior. This is known as
 [bufferbloat](https://www.bufferbloat.net/projects/bloat/wiki/Introduction/) and is basically traffic piling up on the
-router due to the Internet upload bandwith being limiting to outgoing traffic.
+router due to the Internet upload bandwidth being limiting to outgoing traffic.
 
 Here's a screenshot of my pfSense dashboard when I max out the 20 Mbit/s upload of my Cable Internet connection, showing
 a RTT of over 100ms and 14% packet loss:
@@ -46,14 +46,14 @@ Go to **Firewall** → **Traffic Shaper** → **Limiters** → **New Limiter** a
 
 | Enable | [x] Enable |
 | Name | WanDownload |
-| Bandwith | ?? Mbit/s, Schedule: none |
+| Bandwidth | ?? Mbit/s, Schedule: none |
 | Mask | None |
 | Queue Management Algorithm | CoDel |
 | Scheduler | FQ_CODEL |
 | Queue length | 1000 |
 | ECN | [x] Enable |
 
-Adapt the bandwith to the download bandwith of your Internet connection. Leave everything else and the Advanced Options
+Adapt the bandwidth to the download bandwidth of your Internet connection. Leave everything else and the Advanced Options
 empty. After you saved the limiter, click **Add new Queue** and enter the following configuration:
 
 | Enable | [x] Enable |
@@ -65,7 +65,7 @@ empty. After you saved the limiter, click **Add new Queue** and enter the follow
 Leave everything else and the Advanced Options empty. Save the queue.
 
 Repeat the above limiter and queue creations for the upload - creating a **WanUpload** limiter with an **UploadQueue**
-queue. Use the upload bandwith of your Internet connection for the upload limiter. The Traffic Shaper Limiter page
+queue. Use the upload bandwidth of your Internet connection for the upload limiter. The Traffic Shaper Limiter page
 should look like this:
 
 ![pfSense Traffic Shaper Limiters](/assets/images/pfsense-limiter-queue.png)

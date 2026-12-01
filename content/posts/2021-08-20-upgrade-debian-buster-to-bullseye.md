@@ -13,7 +13,7 @@ I strongly recommend executing all of these steps in a [`tmux` session](https://
 connection might get interrupted during the upgrade and with `tmux` you can easily reconnect to the terminal.
 Furthermore, I also strongly recommend making a backup of your system before attempting the upgrade.
 
-First, upgrade all packages to the lastest version available in Buster:
+First, upgrade all packages to the latest version available in Buster:
 
 ```shell
 sudo apt update

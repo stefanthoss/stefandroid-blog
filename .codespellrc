@@ -1,5 +1,3 @@
 [codespell]
-# Rouge is the syntax highlighter the previous site used.
-ignore-words-list = bandwith, lastest, experiation, fowarding, partioning, apend, aswell, bootup, rouge
 # Diagram sources: XML and compressed content, not prose.
 skip = *.drawio,*.ico,*.png,*.jpg

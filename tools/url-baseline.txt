@@ -36,7 +36,6 @@
 /2026/05/17/pair-thread-device-directly-ha.html
 /404.html
 /about
-/feed.xml
 /last-comments
-/LICENSE
+/feed.xml
 /sitemap.xml
