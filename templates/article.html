@@ -1,0 +1,7 @@
+{#- Theme article template, plus the Remark42 thread of the post. -#}
+{% extends "!theme/article.html" %}
+
+{% block content %}
+{{ super() }}
+{% include "modules/remark42.html" %}
+{% endblock %}

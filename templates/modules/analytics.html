@@ -1,0 +1,4 @@
+{% include "modules/html_meta.html" %}
+{% if PLAUSIBLE_SCRIPT_URL %}
+<script async defer data-domain="{{ PLAUSIBLE_DOMAIN }}" src="{{ PLAUSIBLE_SCRIPT_URL }}"></script>
+{% endif %}

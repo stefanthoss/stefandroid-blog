@@ -1,0 +1,9 @@
+{#- Used by content/pages/last-comments.md through its `Template:` key. -#}
+{% extends "!theme/page.html" %}
+
+{% block content %}
+{{ super() }}
+<div class="remark42__last-comments" data-max="{{ REMARK42_LAST_COMMENTS_MAX }}"></div>
+{% set remark_components = ["last-comments"] %}
+{% include "modules/remark42.html" %}
+{% endblock %}
