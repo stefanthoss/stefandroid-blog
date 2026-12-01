@@ -1,0 +1,46 @@
+# Broken links, separate from "Build site" because third-party servers answer or not.
+
+name: Link check
+
+on:
+  pull_request:
+    branches: ["main"]
+
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  lychee:
+    name: Lychee
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v10
+        with:
+          enable-cache: true
+
+      - name: Install dependencies
+        run: uv sync --frozen
+
+      # SITEURL="" keeps internal links root-relative, for lychee to resolve locally.
+      - name: Build site
+        run: uv run pelican content -o linkcheck -s publishconf.py -e 'SITEURL=""'
+
+      # Excludes: private addresses used as post examples, and hosts that block bots.
+      - name: Check links
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: >-
+            --no-progress --root-dir linkcheck
+            --exclude-private --exclude-loopback --exclude-link-local
+            --exclude 'newegg\.com|hetzner\.com/press-release'
+            --exclude 'dslreports\.com/speedtest|cloudfree\.shop'
+            --timeout 25 --max-redirects 5 --max-retries 2
+            'linkcheck/**/*.html'

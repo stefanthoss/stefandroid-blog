@@ -1,0 +1,55 @@
+# Build and verify the Pelican site on every pull request.
+
+name: Build site
+
+on:
+  pull_request:
+    branches: ["main"]
+
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v10
+        with:
+          enable-cache: true
+
+      - name: Install dependencies
+        run: uv sync --frozen
+
+      - name: Build site
+        run: uv run pelican content -o output -s publishconf.py
+
+      - name: Check URLs of the previous site
+        run: uv run python tools/check_urls.py output
+
+      - name: Check integrations
+        run: |
+          grep -q 'data-domain="blog.stefandroid.com"' output/index.html
+          grep -q 'Content-Security-Policy' output/index.html
+          grep -rql "site_id: 'STEFANDROID_BLOG'" output/
+          grep -q 'remark42__last-comments' output/last-comments.html
+          test -s output/feed.xml
+          test -s output/sitemap.xml
+          test -s output/CNAME
+          test -s output/robots.txt
+          test -s output/favicon.ico
+          test -s output/404.html
+
+      # Only the Plausible script may come from elsewhere.
+      - name: Check there are no foreign resources
+        run: |
+          ! grep -REo '<(script|link|img)[^>]*(src|href)="https?://[^"]*"' output \
+              --include='*.html' \
+            | grep -vE '="(https://blog\.stefandroid\.com|https://stats\.stefandroid\.com/js/plausible\.js)'

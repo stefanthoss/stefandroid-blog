@@ -1,0 +1,39 @@
+[project]
+name = "stefandroid-blog"
+version = "1.0.0"
+description = "Stefandroid blog - a Pelican static site published on GitHub Pages"
+readme = "README.md"
+requires-python = ">=3.11"
+
+dependencies = [
+    "pelican[markdown]>=4.12,<5",
+    "pelican-sitemap>=1.2.2",
+    "pelican-yaml-metadata>=2.2",
+]
+
+[dependency-groups]
+dev = [
+    "ruff>=0.17",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+extend-exclude = ["output", "themes", ".venv", "_site"]
+
+[tool.ruff.lint]
+select = [
+    "A",   # stdlib shadowing
+    "B",   # bugbear
+    "E",   # pycodestyle
+    "F",   # pyflakes
+    "I",   # isort
+    "RUF", # ruff specifics
+    "SIM", # simplify
+    "UP",  # pyupgrade
+    "W",   # pycodestyle warnings
+]
+
+[tool.ruff.lint.per-file-ignores]
+# Pelican imports everything from pelicanconf.py; star imports are intentional.
+"publishconf.py" = ["F403", "F405"]
