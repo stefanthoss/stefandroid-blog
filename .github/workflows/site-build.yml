@@ -22,7 +22,8 @@ jobs:
           persist-credentials: false
 
       - name: Set up uv
-        uses: astral-sh/setup-uv@v10
+        # setup-uv publishes no bare vN tag past v7, so this pins an exact version.
+        uses: astral-sh/setup-uv@v10.4.1
         with:
           enable-cache: true
 
