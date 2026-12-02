@@ -58,19 +58,6 @@ uv run python tools/check_urls.py output            # every old URL still resolv
 [`tools/check_urls.py`](tools/check_urls.py) reads `tools/url-baseline.txt` (every URL of
 the previous Jekyll site, taken from its sitemap) and fails if the build lost one.
 
-Links are checked with [lychee](https://github.com/lycheeverse/lychee) through
-[`lychee-action`](https://github.com/lycheeverse/lychee-action) in
-[`link-check.yml`](.github/workflows/link-check.yml). Locally:
-
-```bash
-uv run pelican content -o linkcheck -s publishconf.py -e 'SITEURL=""'
-docker run --rm -v "$PWD/linkcheck:/site:ro" lycheeverse/lychee:latest \
-  --no-progress --root-dir /site \
-  --exclude-private --exclude-loopback --exclude-link-local \
-  --exclude 'newegg\.com|hetzner\.com/press-release|dslreports\.com/speedtest|cloudfree\.shop' \
-  --timeout 25 --max-redirects 5 --max-retries 2 '/site/**/*.html'
-```
-
 ## Lint
 
 [`linter.yml`](.github/workflows/linter.yml) runs [super-linter](https://super-linter.dev)
