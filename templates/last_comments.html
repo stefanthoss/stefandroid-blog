@@ -1,9 +1,13 @@
 {#- Used by content/pages/last-comments.md through its `Template:` key. -#}
 {% extends "!theme/page.html" %}
 
+{#- The list needs its own <article>, because style.css only narrows
+    main article to 640px. -#}
 {% block content %}
 {{ super() }}
-<div class="remark42__last-comments" data-max="{{ REMARK42_LAST_COMMENTS_MAX }}"></div>
-{% set remark_components = ["last-comments"] %}
-{% include "modules/remark42.html" %}
+<article>
+  <div class="remark42__last-comments" data-max="{{ REMARK42_LAST_COMMENTS_MAX }}"></div>
+  {% set remark_components = ["last-comments"] %}
+  {% include "modules/remark42.html" %}
+</article>
 {% endblock %}

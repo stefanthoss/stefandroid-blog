@@ -1,7 +1,10 @@
-{#- Theme article template, plus the Remark42 thread of the post. -#}
+{#- Theme article template, plus the Remark42 thread of the post. The thread needs its
+    own <article>, because style.css only narrows main article to 640px. -#}
 {% extends "!theme/article.html" %}
 
 {% block content %}
 {{ super() }}
-{% include "modules/remark42.html" %}
+<article>
+  {% include "modules/remark42.html" %}
+</article>
 {% endblock %}
